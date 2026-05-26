@@ -4,10 +4,9 @@ import javax.annotation.Nullable;
 
 public class DeleteNode extends GfsChange {
 
-  @Nullable
-  @Override
-  protected Node convertNode(@Nullable Node node, DirectoryNode parent) {
-    return null;
-  }
-
+    @Nullable
+    @Override
+    protected Node convertNode(@Nullable Node node, DirectoryNode parent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

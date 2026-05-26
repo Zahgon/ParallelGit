@@ -5,17 +5,10 @@ import javax.annotation.Nullable;
 
 public abstract class GfsChange {
 
-  public void applyTo(DirectoryNode dir, String name) throws IOException {
-    Node currentNode = dir.getChild(name);
-    Node newNode = convertNode(currentNode, dir);
-    if(newNode == null) {
-      dir.removeChild(name);
-    } else {
-      dir.addChild(name, newNode, true);
+    public void applyTo(DirectoryNode dir, String name) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Nullable
-  protected abstract Node convertNode(@Nullable Node node, DirectoryNode parent);
-
+    @Nullable
+    protected abstract Node convertNode(@Nullable Node node, DirectoryNode parent);
 }

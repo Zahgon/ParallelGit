@@ -6,94 +6,75 @@ import java.nio.file.attribute.FileAttributeView;
 import java.nio.file.attribute.FileStoreAttributeView;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-
 import com.beijunyi.parallelgit.filesystem.io.GfsFileAttributeView;
 import com.beijunyi.parallelgit.filesystem.io.RootNode;
 import org.eclipse.jgit.revwalk.RevCommit;
-
 import static com.beijunyi.parallelgit.filesystem.GitFileSystemProvider.GFS;
 import static com.beijunyi.parallelgit.filesystem.io.RootNode.*;
 
 public class GfsFileStore extends FileStore {
 
-  private final RootNode root;
+    private final RootNode root;
 
-  public GfsFileStore(@Nullable RevCommit commit, GfsObjectService objService) throws IOException {
-    root = commit != null ? fromCommit(commit, objService) : newRoot(objService);
-  }
-
-  @Nonnull
-  @Override
-  public String name() {
-    return GFS;
-  }
-
-  @Nonnull
-  @Override
-  public String type() {
-    return GFS;
-  }
-
-  @Override
-  public boolean isReadOnly() {
-    return false;
-  }
-
-  @Override
-  public long getTotalSpace() {
-    return 0;
-  }
-
-  @Override
-  public long getUsableSpace() {
-    return 0;
-  }
-
-  @Override
-  public long getUnallocatedSpace() {
-    return 0;
-  }
-
-  @Override
-  public boolean supportsFileAttributeView(Class<? extends FileAttributeView> type) {
-    return
-      type.isAssignableFrom(GfsFileAttributeView.Basic.class)
-        || type.isAssignableFrom(GfsFileAttributeView.Posix.class)
-        || type.isAssignableFrom(GfsFileAttributeView.Git.class);
-  }
-
-  @Override
-  public boolean supportsFileAttributeView(String name) {
-    switch(name) {
-      case GfsFileAttributeView.Basic.BASIC_VIEW:
-      case GfsFileAttributeView.Posix.POSIX_VIEW:
-      case GfsFileAttributeView.Git.GIT_VIEW:
-        return true;
-      default:
-        return false;
+    public GfsFileStore(@Nullable RevCommit commit, GfsObjectService objService) throws IOException {
+        root = commit != null ? fromCommit(commit, objService) : newRoot(objService);
     }
-  }
 
-  @Nullable
-  @Override
-  public <V extends FileStoreAttributeView> V getFileStoreAttributeView(Class<V> type) {
-    return null;
-  }
+    @Nonnull
+    @Override
+    public String name() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Object getAttribute(String attribute) throws IOException {
-    if(attribute.equals("totalSpace"))
-      return getTotalSpace();
-    if(attribute.equals("usableSpace"))
-      return getUsableSpace();
-    if(attribute.equals("unallocatedSpace"))
-      return getUnallocatedSpace();
-    throw new UnsupportedOperationException("'" + attribute + "' not recognized");
-  }
+    @Nonnull
+    @Override
+    public String type() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Nonnull
-  public RootNode getRoot() {
-    return root;
-  }
+    @Override
+    public boolean isReadOnly() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public long getTotalSpace() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public long getUsableSpace() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public long getUnallocatedSpace() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean supportsFileAttributeView(Class<? extends FileAttributeView> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean supportsFileAttributeView(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Nullable
+    @Override
+    public <V extends FileStoreAttributeView> V getFileStoreAttributeView(Class<V> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Object getAttribute(String attribute) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Nonnull
+    public RootNode getRoot() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

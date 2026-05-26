@@ -1,28 +1,27 @@
 package com.beijunyi.parallelgit.filesystem.exceptions;
 
 import javax.annotation.Nonnull;
-
 import org.eclipse.jgit.lib.FileMode;
 
 public class IncompatibleFileModeException extends IllegalArgumentException {
 
-  private final FileMode current;
-  private final FileMode proposed;
+    private final FileMode current;
 
-  public IncompatibleFileModeException(FileMode current, FileMode proposed) {
-    super(current.toString() + " -> " + proposed.toString());
-    this.current = current;
-    this.proposed = proposed;
-  }
+    private final FileMode proposed;
 
-  @Nonnull
-  public FileMode getCurrent() {
-    return current;
-  }
+    public IncompatibleFileModeException(FileMode current, FileMode proposed) {
+        super(current.toString() + " -> " + proposed.toString());
+        this.current = current;
+        this.proposed = proposed;
+    }
 
-  @Nonnull
-  public FileMode getProposed() {
-    return proposed;
-  }
+    @Nonnull
+    public FileMode getCurrent() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Nonnull
+    public FileMode getProposed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
